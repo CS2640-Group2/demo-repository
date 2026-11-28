@@ -239,6 +239,117 @@ main:
 	la $a0, firstGuess
 	syscall
 
+# each word associate to a number/ randomly choose number
+	li $v0, 42
+	li $a0, 0
+	li $a1, # number of words
+	syscall
+	
+#get address from the word bank
+	sll $t0, $a0, 2
+	la $t1, wordBank
+	add $t1, $t1, $t0
+	lw $t2, 0($t1)
+	
+# copy random word into the answer
+	la $t3, answer
+
+copyWord:
+	lb $t5, 0($t2)
+	sb $t5, 0($t3)
+	
+	beq $t5, $zero, attempts
+	
+	addi $t2, $t2, 1
+	addi $t3, $t3, 1
+	j copyWord
+	
+attempts:
+
+	li $s0, 0
+	li $s1, 6 #maximum of 6 or 5 (I say 6)
+	
+wordleLoop:
+
+	beq $s0, $s1, lose
+	
+# guess prompt
+	li $v0, 4
+	la $a0, guessMsg
+	syscall
+	
+#read teh guess
+	li $v0, 8
+	la $a0, guess
+	li $a1, 20
+	syscall
+	
+	la $t0, guess
+	li $t1, 0
+
+guessCheck:
+
+	la $t0, guess
+	la $t1, answer
+	
+	li $t2, 0
+	li $s2, 0  #right position
+	
+letterCheck:
+	beq $t2, 5, checkWin
+	
+	lb $t3, 0($t0)
+	lb $t4, 0($t1)
+	
+	#correct position
+	beq $t3, $t4, correct
+	
+	# look for letter in answer
+	la $t5, answer
+	li $t6, 0
+	
+searchLoop:
+	beq $t6, 5, notFound
+	
+	lb $t7, 0($t5)
+	beq $t3, $t7, found
+	
+	addi $t5, $t5, 1
+	addi $t6, $t6, 1
+	j searchLoop
+	
+correctLetter:
+	li $v0, 11
+	li $a0, 71
+	syscall
+	
+	addi $s2, $s2, 1
+	j nextLetter
+
+found:
+	li $v0, 11
+	li $a0, 89
+	syscall
+	j nextLetter
+	
+notFound:
+	li $v0, 11
+	li $a0, 88
+	syscall
+	
+nextLetter:
+	addi $t0, $t0, 1
+	addi $t1, $t1, 1
+	addi $t2, $t2, 1
+	j searchLoop
+	
+checkWin:
+	li $t0, 5
+	beq $s2, $t0, win
+	
+	addi $s0, $s0, 1
+	j wordleLoop
+	
 #prints win message 
 win: 
 	li $v0, 4 
