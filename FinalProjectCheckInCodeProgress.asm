@@ -10,7 +10,16 @@
 	thirdGuess: 	.asciiz "First Guess: "
 	fourthGuess	.asciiz "First Guess: "
 	fifthGuess: 	.asciiz "First Guess: "
-	nameBuffer: 	.space 6
+
+	rulesMsg: .asciiz "\nX = not in the word\nY (Yellow) = In the word but wrong place\nG (Green) = In the word and right place"
+	guessMsg: .asciiz "Enter 5 letter word\n"
+	incorrect: .asciiz "X"
+	correct: .asciiz "G"
+	wrongPosition: .asciiz "Y"
+
+	answer: .space 6
+	guess: .space 30
+
 
 #multiple five letter words
 	wordBank:	.asciiz "abyss"
