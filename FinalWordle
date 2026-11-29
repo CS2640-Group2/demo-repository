@@ -1,0 +1,604 @@
+# CS 2640
+# Group - 2
+
+
+.data
+	wordleDescription: .asciiz "Wordle: Guess the 5 letter word in 6 tries!\n\n"
+	cat: .asciiz " /\\,,,/\\ \n=(O w O)=\n|--U U-----------------|\n|       (WORDLE)       |   \n|----------------------|\n\n"
+	firstGuess: .asciiz "\nFirst Guess: "
+	secondGuess: .asciiz "\nSecond Guess: "
+	thirdGuess: .asciiz "\nThird Guess: "
+	fourthGuess: .asciiz "\nFourth Guess: "
+	fifthGuess: .asciiz "\nFifth Guess: "
+	sixthGuess: .asciiz "\nSixth Guess: "
+
+	rulesMsg: .asciiz "\nX = not in the word\nY (Yellow) = In the word but wrong place\nG (Green) = In the word and right place"
+	guessMsg: .asciiz "\nEnter 5 letter word"
+	
+	incorrect: .asciiz "X"
+	correct: .asciiz "G"
+	wrongPosition: .asciiz "Y"
+	
+	winMessage:.asciiz "YAY YOU WON!"
+	loseMsg: .asciiz "\nYou ran out of guesses </3 Better luck next time!\n"
+	answerMsg: .asciiz "\nThe answer was: "
+	playAgainMessage: .asciiz "\nWould you like to play again? \n Yes(y) or No(n)"
+	noOpt: .asciiz "Okay, see you next time <3"
+
+	answer: .space 6
+	guess: .space 30
+
+
+#multiple five letter words
+wordBank: .word  word0, word1, word2, word3, word4
+	.word word5, word6, word7, word8, word9
+	.word word10, word11, word12, word13, word14
+	.word word15, word16, word17, word18, word19
+	.word word20, word21, word22, word23, word24
+	.word word25, word26, word27, word28, word29
+	.word word30, word31, word32, word33, word34
+	.word word35, word36, word37, word38, word39
+	.word word40, word41, word42, word43, word44
+	.word word45, word46, word47, word48, word49
+	.word word50, word51, word52, word53, word54
+	.word word55, word56, word57, word58, word59
+	.word word60, word61, word62, word63, word64
+	.word word65, word66, word67, word68, word69
+	.word word70, word71, word72, word73, word74
+	.word word75, word76, word77, word78, word79
+	.word word80, word81, word82, word83, word84
+	.word word85, word86, word87, word88, word89
+	.word word90, word91, word92, word93, word94
+	.word word95, word96, word97, word98, word99
+	.word word100, word101, word102, word103, word104
+	.word word105, word106, word107, word108, word109
+	.word word110, word111, word112, word113, word114
+	.word word115, word116, word117, word118, word119
+	.word word120, word121, word122, word123, word124
+	.word word125, word126, word127, word128, word129
+	.word word130, word131, word132, word133, word134
+	.word word135, word136, word137, word138, word139
+	.word word140, word141, word142, word143, word144
+	.word word145, word146, word147, word148, word149
+	.word word150, word151, word152, word153, word154
+	.word word155, word156, word157, word158, word159
+	.word word160, word161, word162, word163, word164
+	.word word165, word166, word167, word168, word169
+	.word word170, word171, word172, word173, word174
+	.word word175, word176, word177, word178, word179
+	.word word180, word181, word182, word183, word184
+	.word word185, word186, word187, word188, word189
+	.word word190, word191, word192, word193, word194
+
+
+
+word0: .asciiz "acids" 
+word1: .asciiz "acher"
+word2: .asciiz "acorn" 
+word3: .asciiz "acute"
+word4: .asciiz "adapt"
+word5: .asciiz "added" 
+word6: .asciiz "adieu"
+word7: .asciiz "adlib" 
+word8: .asciiz "admin" 
+word9: .asciiz "adult" 
+word10: .asciiz "agent"
+word11: .asciiz "agile"
+word12: .asciiz "agony"
+word13: .asciiz "agree"
+word14: .asciiz "ahead"
+word15: .asciiz "alamo"
+word16: .asciiz "alarm"
+word17: .asciiz "alike"
+word18: .asciiz "alley"
+word19: .asciiz "aloof"
+word20: .asciiz "alone"
+word21: .asciiz "alpha"
+word22: .asciiz "aloud"
+word23: .asciiz "badly"
+word24: .asciiz "baggy"
+word25: .asciiz "baked"
+word26: .asciiz "basil"
+word27: .asciiz "bazar"
+word28: .asciiz "beany"
+word29: .asciiz "beans"
+word30: .asciiz "beads"
+word31: .asciiz "break"
+word32: .asciiz "beach"
+word33: .asciiz "beets"
+word34: .asciiz "beige"
+word35: .asciiz "berry"
+word36: .asciiz "birds"
+word37: .asciiz "black"
+word38: .asciiz "blank"
+word39: .asciiz "blaze"
+word40: .asciiz "blend"
+word41: .asciiz "bread"
+word42: .asciiz "block"
+word43: .asciiz "bloom"
+word44: .asciiz "blown"
+word45: .asciiz "caged"
+word46: .asciiz "caked"
+word47: .asciiz "calve"
+word48: .asciiz "camal"
+word49: .asciiz "canal"
+word50: .asciiz "candy"
+word51: .asciiz "canon"
+word52: .asciiz "canoe"
+word53: .asciiz "carve"
+word54: .asciiz "carts" 
+word55: .asciiz "cents"
+word56: .asciiz "chart"
+word57: .asciiz "charm"
+word58: .asciiz "chats"
+word59: .asciiz "chalk"
+word60: .asciiz "crawl"
+word61: .asciiz "cheap"
+word62: .asciiz "chili"
+word63: .asciiz "chimp"
+word64: .asciiz "child"
+word65: .asciiz "chirp"
+word66: .asciiz "chips" 
+word67: .asciiz "daisy"
+word68: .asciiz "dance"
+word69: .asciiz "dated"
+word70: .asciiz "darts" 
+word71: .asciiz "dandy"
+word72: .asciiz "delta"
+word73: .asciiz "decaf"
+word74: .asciiz "defog"
+word75: .asciiz "debug"
+word76: .asciiz "earns"
+word77: .asciiz "edges"
+word78: .asciiz "edits"
+word79: .asciiz "easel"
+word80: .asciiz "elbow"
+word81: .asciiz "essay"
+word82: .asciiz "error"
+word83: .asciiz "erupt"
+word84: .asciiz "exist"
+word85: .asciiz "ethos"
+word86: .asciiz "ethic"
+word87: .asciiz "fable"
+word88: .asciiz "faces"
+word89: .asciiz "fails"
+word90: .asciiz "faint"
+word91: .asciiz "fairy"
+word92: .asciiz "faith"
+word93: .asciiz "faked" 
+word94: .asciiz "fairs"
+word95: .asciiz "faint"
+word96: .asciiz "fades"
+word97: .asciiz "faded"
+word98: .asciiz "facts"
+word99: .asciiz "favor"
+word100: .asciiz "feast"
+word101: .asciiz "fears"
+word102: .asciiz "feels"
+word103: .asciiz "fatal"
+word104: .asciiz "feign"
+word105: .asciiz "fetch"
+word106: .asciiz "fazed"
+word107: .asciiz "fancy"
+word108: .asciiz "fangs"
+word109: .asciiz "gummy"
+word110: .asciiz "grump"
+word111: .asciiz "grout"
+word112: .asciiz "guest"
+word113: .asciiz "guide"
+word114: .asciiz "guilt"	
+word115: .asciiz "habit"
+word116: .asciiz "hacks"
+word117: .asciiz "haiku"
+word118: .asciiz "hails"
+word119: .asciiz "hasty" 
+word120: .asciiz "hippo"
+word121: .asciiz "husky"
+word122: .asciiz "hyper"
+word123: .asciiz "hypes"
+word124: .asciiz "icing"
+word125: .asciiz "icons"
+word126: .asciiz "ideal"
+word127: .asciiz "idols"
+word128: .asciiz "igloo"
+word129: .asciiz "idiom"
+word130: .asciiz "ivory"
+word131: .asciiz "itchy"
+word132: .asciiz "jails"
+word133: .asciiz "juicy"
+word134: .asciiz "junky" 
+word135: .asciiz "laces"
+word136: .asciiz "lader"
+word137: .asciiz "macro"
+word138: .asciiz "maids"
+word139: .asciiz "madly"
+word140: .asciiz "madam"
+word141: .asciiz "nails"
+word142: .asciiz "names"
+word143: .asciiz "naive"
+word144: .asciiz "ocean"
+word145: .asciiz "octal"
+word146: .asciiz "occur"
+word147: .asciiz "oaths"
+word148: .asciiz "paced"
+word149: .asciiz "pairs"
+word150: .asciiz "petal"
+word151: .asciiz "quart"
+word152: .asciiz "quail"
+word153: .asciiz "quads"
+word154: .asciiz "queen"
+word155: .asciiz "rabid"
+word156: .asciiz "racer"
+word157: .asciiz "raced"
+word158: .asciiz "radar"
+word159: .asciiz "radio"
+word160: .asciiz "raggy"
+word161: .asciiz "rails"
+word162: .asciiz "rainy"
+word163: .asciiz "raise"
+word164: .asciiz "saber"
+word165: .asciiz "sacks"
+word166: .asciiz "sails"
+word167: .asciiz "saint"
+word168: .asciiz "snake"
+word169: .asciiz "saggy"
+word170: .asciiz "taboo"
+word171: .asciiz "tacky"
+word172: .asciiz "tails"
+word173: .asciiz "taint"
+word174: .asciiz "taken"
+word175: .asciiz "train"
+word176: .asciiz "ultra"
+word177: .asciiz "unbid"
+word178: .asciiz "unbox"
+word179: .asciiz "uncap"
+word180: .asciiz "vacay"
+word181: .asciiz "vapor"
+word182: .asciiz "valid"
+word183: .asciiz "wacky"
+word184: .asciiz "waist" 
+word185: .asciiz "wages"
+word186: .asciiz "yacht"
+word187: .asciiz "yacks"
+word188: .asciiz "yawns"
+word189: .asciiz "yearn"
+word190: .asciiz "yards"
+word191: .asciiz "young"
+word192: .asciiz "zebra"
+word193: .asciiz "zesty"
+word194: .asciiz "zeros" 
+	  	
+
+.text
+
+main:
+
+#Beginning of game welcome/instructions
+
+	li $v0, 4
+	la $a0, cat
+	syscall
+	
+	li $v0, 4
+	la $a0, wordleDescription
+	syscall
+	
+	li $v0, 4
+	la $a0, rulesMsg
+	syscall
+
+# each word associate to a number/ randomly choose number
+
+	li $v0, 42
+	li $a0, 0
+	li $a1, 195 # number of words
+	syscall
+	
+#get address from the word bank
+
+	sll $t0, $a0, 2
+	la $t1, wordBank
+	add $t1, $t1, $t0
+	lw $t2, 0($t1)
+	
+# copy the word into the answer
+	la $t3, answer
+
+copyWord:
+	lb $t5, 0($t2)
+	sb $t5, 0($t3)
+	
+	beqz $t5, attempts
+	
+	addi $t2, $t2, 1
+	addi $t3, $t3, 1
+	j copyWord
+	
+attempts:
+
+	li $s0, 0
+	li $s1, 6 #maximum of 6 or 5 (I say 6)
+	
+wordleLoop:
+
+	beq $s0, $s1, lose
+	
+	beq $s0, $zero, printFirst
+	
+	li $t8, 1
+	beq $s0, 1, printSecond
+	
+	li $t8, 2
+	beq $s0, 2, printThird
+	
+	li $t8, 3
+	beq $s0, 3, printFourth
+	
+	li $t8, 4
+	beq $s0, 4, printFifth
+	
+	j printSixth
+	
+#read teh guess
+	li $v0, 8
+	la $a0, guess
+	li $a1, 20
+	syscall
+	
+#validate the guess (bad guesses dont go through)
+
+	la $a0, guess
+	jal validateGuess
+	
+	beqz $v0, invalidGuess
+	
+# check if they got correct answer/compare them
+	la $t0, guess
+	la $t1, answer
+	
+	li $t2, 0 #letter counter along with right position
+	li $s2, 0 
+
+printFirst:
+   	li $v0, 4
+    	la $a0, firstGuess
+   	syscall
+    	j getGuess
+    	
+printSecond:
+   	li $v0, 4
+    	la $a0, secondGuess
+   	syscall
+    	j getGuess
+
+printThird:
+    	li $v0, 4
+    	la $a0, thirdGuess
+    	syscall
+    	j getGuess
+
+printFourth:
+    	li $v0, 4
+    	la $a0, fourthGuess
+    	syscall
+    	j getGuess
+
+printFifth:
+    	li $v0, 4
+    	la $a0, fifthGuess
+    	syscall
+    	j getGuess
+    	
+printSixth:
+   	li $v0, 4
+    	la $a0, sixthGuess
+   	syscall
+    	j getGuess
+    	
+getGuess:
+    	li $v0, 8
+    	la $a0, guess
+    	li $a1, 20
+    	syscall
+    	
+    	la $a0, guess
+    	jal validateGuess
+    	
+    	beqz $v0, invalidGuess
+    	
+    	j startCompare
+    	
+	
+startCompare:
+	la $t0, guess
+	la $t1, answer 
+	
+	li $t2, 0
+	li $s2, 0
+	
+	
+letterCheck:
+	beq $t2, 5, checkWin
+	
+	#compares guess and answer letter
+	lb $t3, 0($t0) 
+	lb $t4, 0($t1)
+	
+	#correct position
+	beq $t3, $t4, correctLetter
+	
+	# look for letter in answer
+	la $t5, answer
+	li $t6, 0
+	
+searchLoop:
+	beq $t6, 5, notFound
+	
+	lb $t7, 0($t5)
+	beq $t3, $t7, found
+	
+	addi $t5, $t5, 1
+	addi $t6, $t6, 1
+	j searchLoop
+	
+correctLetter:
+#G (Green) 
+	li $v0, 11
+	li $a0, 71
+	syscall
+	
+	addi $s2, $s2, 1
+	j nextLetter
+
+found:
+#Y (yellow)
+	li $v0, 11
+	li $a0, 89
+	syscall
+	j nextLetter
+	
+notFound:
+# X (incorrect)
+	li $v0, 11
+	li $a0, 88
+	syscall
+	
+	j nextLetter
+	
+nextLetter:
+#checks the correctness of each letter, one at a time
+	addi $t0, $t0, 1
+	addi $t1, $t1, 1
+	addi $t2, $t2, 1
+	j letterCheck
+	
+checkWin:
+	li $v0, 11
+	li $a0, 10
+	syscall
+	
+#all letter correct
+	li $t0, 5
+	beq $s2, $t0, win
+	
+#attempt counter (max 6)
+	addi $s0, $s0, 1
+	j wordleLoop
+
+#invalid guess shouldnt count as a guess 
+invalidGuess:
+	li $v0, 4
+	la $a0, guessMsg
+	syscall
+	
+	j wordleLoop
+	
+#prints win message 
+win: 
+	li $v0, 4 
+	la $a0, winMessage 
+	syscall
+	
+	j replay
+	
+lose:
+
+	li $v0, 4
+	la $a0, loseMsg
+	syscall
+	
+	li $v0, 4
+	la $a0, answerMsg
+	syscall
+	
+	li $v0, 4
+	la $a0, answer
+	syscall
+	
+	j replay
+
+replay: 
+
+#print play again prompt
+	li $v0, 4
+	la $a0 playAgainMessage  
+	syscall
+
+#reads player response 
+	li $v0, 12 
+	syscall 
+	
+	move $t0, $v0 
+	
+	
+#fix enter
+	li $v0, 12
+	syscall
+	
+#if yes play again going back to main 	
+	li $t1, 'y'
+	beq $t0, $t1, main
+	
+	li $t1, 'Y'
+	beq $t0, $t1, main
+	
+# else jumps to exit message and exits program 
+	 j exit 
+#exits program 	and disaplays noOPt 
+exit:
+	#prints out noOpt message 
+	li $v0, 4 
+	la $a0, noOpt
+	syscall
+	
+	#exits program
+	li $v0, 10
+	syscall 
+
+# CS 2640 - Wordle input validation
+
+validateGuess:
+	
+    	move $t0, $a0
+    	li $t1, 5
+
+validateLetter:
+	lbu $t2, 0($t0)
+
+	# Reject bytes below 'A', including digits, spaces, and early Enter.
+    	blt $t2, 'A', invalidGuessFormat
+    	nop
+    	bgt $t2, 'Z', checkLowercase # Bytes above 'Z' might be lowercase.
+    	nop
+
+    	# Uppercase ASCII letters are 32 below their lowercase equivalents. Convert uppercase ASCII to lowercase.
+    	addiu $t2, $t2, 32
+    	sb $t2, 0($t0)
+
+checkLowercase:
+	# Reject anything outside 'a' through 'z', including symbols.
+    	blt $t2, 'a', invalidGuessFormat
+    	nop
+    	bgt $t2, 'z', invalidGuessFormat
+   	nop
+
+    	addiu $t0, $t0, 1
+    	addiu $t1, $t1, -1
+    	bnez $t1, validateLetter
+    	nop
+
+    	# After exactly five letters, the next byte should be Enter. A sixth letter, space, or symbol makes the guess invalid.
+    	lbu $t2, 0($t0)
+    	li $t3, 10
+    	bne $t2, $t3, invalidGuessFormat
+    	nop
+	
+	# Replace the newline with '\0' so the word-bank lookup gets five letters.
+    	sb $zero, 0($t0)
+    	li $v0, 1
+    	jr $ra
+    	nop
+
+invalidGuessFormat:
+    	li $v0, 0
+    	jr $ra
