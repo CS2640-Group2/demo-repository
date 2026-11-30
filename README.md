@@ -9,3 +9,10 @@ not in the word at all. At the beginning of each round a random word will be pic
 It will take in both uppercased and lowercased letters. It will print a win message if the user has won and will 
 print a lose message if the user has lost. It will also prompt the user with a play again message after each round 
 and will act accordingly to the user's request. 
+
+# How to Use
+* Run the program. It will prompt you with the rules of the game 
+* Enter a five-letter word as your first guess
+* Take the feedback on letter placement and improve your guess for the next guess
+* Continue to make guesses for six guesses
+* Once the game has been completed choose from the options to play again or no
