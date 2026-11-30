@@ -325,16 +325,12 @@ wordleLoop:
 	
 	beq $s0, $zero, printFirst
 	
-	li $t8, 1
 	beq $s0, 1, printSecond
 	
-	li $t8, 2
 	beq $s0, 2, printThird
 	
-	li $t8, 3
 	beq $s0, 3, printFourth
 	
-	li $t8, 4
 	beq $s0, 4, printFifth
 	
 	j printSixth
