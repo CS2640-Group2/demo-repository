@@ -1,4 +1,11 @@
-# Welcome to your organization's demo respository
-This code repository (or "repo") is designed to demonstrate the best GitHub has to offer with the least amount of noise.
+# Wordle 2640
+This program is made to resemble Wordle. The purpose of this program is for entertainment. 
 
-The repo includes an `index.html` file (so it can render a web page), two GitHub Actions workflows, and a CSS stylesheet dependency.
+# Description 
+This program was made to resemble the game wordle. The user must guess a mystery five-letter word within six guesses.  
+The user will get feedback each round on letter placement, the program will return Y, if the letter is in the word 
+but not in the correct placement, G, if the letter is in the word and in the correct place and X if the letter is 
+not in the word at all. At the beginning of each round a random word will be picked from the 194-letter word bank.
+It will take in both uppercased and lowercased letters. It will print a win message if the user has won and will 
+print a lose message if the user has lost. It will also prompt the user with a play again message after each round 
+and will act accordingly to the user's request. 
