@@ -335,26 +335,6 @@ wordleLoop:
 	
 	j printSixth
 	
-#read teh guess
-	li $v0, 8
-	la $a0, guess
-	li $a1, 20
-	syscall
-	
-#validate the guess (bad guesses dont go through)
-
-	la $a0, guess
-	jal validateGuess
-	
-	beqz $v0, invalidGuess
-	
-# check if they got correct answer/compare them
-	la $t0, guess
-	la $t1, answer
-	
-	li $t2, 0 #letter counter along with right position
-	li $s2, 0 
-
 printFirst:
    	li $v0, 4
     	la $a0, firstGuess
@@ -392,11 +372,13 @@ printSixth:
     	j getGuess
     	
 getGuess:
+#read teh guess
     	li $v0, 8
     	la $a0, guess
     	li $a1, 20
     	syscall
-    	
+
+#validate the guess (bad guesses dont go through)
     	la $a0, guess
     	jal validateGuess
     	
@@ -406,10 +388,11 @@ getGuess:
     	
 	
 startCompare:
+# check if they got correct answer/compare them
 	la $t0, guess
 	la $t1, answer 
 	
-	li $t2, 0
+	li $t2, 0 #letter counter along with right position
 	li $s2, 0
 	
 	
